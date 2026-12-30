@@ -1,0 +1,11 @@
+data/
+lab/data/
+scope.yaml
+scope.*.yaml
+!scope.example.yaml
+!lab/scope.yaml
+.gateway_mac
+.timezone
+.env
+__pycache__/
+.DS_Store

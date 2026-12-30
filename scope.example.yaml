@@ -1,0 +1,32 @@
+# Copy to scope.yaml and edit. Addresses must be quoted.
+in_scope: ["192.168.1.0/24"]
+
+# Never contacted: work laptop, medical devices, other people's devices, ISP equipment.
+excluded: []
+
+# Checked for presence only: printers, cameras, smart home hubs.
+fragile: []
+
+# An address in range that NO device uses. If it answers, the scanner stops.
+canary_ip: "192.168.1.250"
+
+# This server's own address, so its results are labelled as a self-scan.
+scanner_host: "192.168.1.30"
+
+# Allowed hours, in the timezone saved in the .timezone file.
+window: "01:00-05:00"
+
+# Optional: pin the scan to specific ports instead of the profile's default set.
+# A comma-separated list of ports or N-M ranges. Useful to test only certain
+# services on a host you own. Omit (or leave null) to use the profile's ports.
+# ports: "3001,8443,8888,30080-30443"
+
+# safe  = detection and misconfiguration only (the home default; no exploits, no logins).
+# deep  = also known-CVE and default-password checks on every port, for a host you own.
+#         Never runs denial-of-service or password brute-forcing. Use only on your own machines.
+profile: safe
+
+# Local model, used only to explain findings. Leave name empty to turn it off.
+model:
+  url: "http://127.0.0.1:11434/v1"
+  name: "foundation-sec-1.1:latest"

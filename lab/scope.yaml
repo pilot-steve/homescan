@@ -1,0 +1,7 @@
+in_scope: ["172.30.99.8/29"]
+excluded: []
+fragile: []
+canary_ip: "172.30.99.13"
+model:
+  url: "http://127.0.0.1:11434/v1"
+  name: "foundation-sec-1.1:latest"

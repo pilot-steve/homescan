@@ -1,0 +1,38 @@
+# Practice target on a network with no route to your LAN or the internet.
+name: homescan-lab
+services:
+  target:
+    image: bkimminich/juice-shop
+    networks: {lab: {ipv4_address: 172.30.99.10}}
+  scanner:
+    image: homescan:local
+    init: true
+    user: "${SCANNER_UID:-1000}:${SCANNER_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    mem_limit: 2g
+    volumes:
+      - ./scope.yaml:/config/scope.yaml:ro
+      - ./data:/data
+    networks: {lab: {ipv4_address: 172.30.99.20}}
+    profiles: [run]
+  explain:
+    image: homescan:local
+    init: true
+    user: "${SCANNER_UID:-1000}:${SCANNER_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    volumes:
+      - ./scope.yaml:/config/scope.yaml:ro
+      - ./data:/data
+    network_mode: host
+    command: [explain]
+    profiles: [run]
+networks:
+  lab:
+    internal: true
+    ipam: {config: [{subnet: 172.30.99.0/24}]}

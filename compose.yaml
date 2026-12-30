@@ -1,0 +1,30 @@
+name: homescan
+x-common: &common
+  image: homescan:local
+  init: true
+  user: "${SCANNER_UID:-1000}:${SCANNER_GID:-1000}"
+  environment:
+    TZ: ${TZ:-UTC}
+  # No published ports, no Docker socket, no added capabilities.
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=256m,mode=1777"]
+  cpus: 2
+  mem_limit: 4g
+  pids_limit: 512
+  volumes:
+    - ./scope.yaml:/config/scope.yaml:ro
+    - ./data:/data
+
+services:
+  scanner:
+    <<: *common
+    build: .
+  # Shares the server's network only so it can reach Ollama on 127.0.0.1.
+  # It runs the "explain" step and never scans.
+  explain:
+    <<: *common
+    network_mode: host
+    command: [explain]
+    profiles: [explain]
