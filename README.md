@@ -1,8 +1,12 @@
 # homescan
 
+[![tests](https://github.com/pilot-steve/homescan/actions/workflows/tests.yml/badge.svg)](https://github.com/pilot-steve/homescan/actions/workflows/tests.yml)
+
 A cautious security scanner for your own home network. It finds devices, checks them for common weaknesses with Nmap and Nuclei, and writes a plain-English report with a suggested fix for each finding.
 
 **Only scan networks and devices you own or have permission to test.**
+
+**[See a sample report](docs/sample-report.md)** (made-up devices and findings).
 
 ## What it does
 - **Discover, scan, report, compare:** results are kept in SQLite, so `diff` can show what changed between scans.
